@@ -1,0 +1,27 @@
+[build]
+  command = "echo 'No build step required for PHP'"
+  publish = "."
+
+[build.environment]
+  PHP_VERSION = "8.2"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/api/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.php"
+  status = 200
+  conditions = {Path = {exclude = ["/admin/*", "/assets/*", "/uploads/*"]}}
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Content-Type = "text/css"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Content-Type = "application/javascript"
